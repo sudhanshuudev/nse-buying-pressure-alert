@@ -1,0 +1,10 @@
+
+{
+  "name": "NSE Buying Pressure",
+  "short_name": "NSE Pressure",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#101010",
+  "description": "Live NSE stock buying pressure alerts",
+  "icons": []
+}

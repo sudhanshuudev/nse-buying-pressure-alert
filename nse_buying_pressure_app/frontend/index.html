@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>NSE Buying Pressure</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0a0a"/>
+    <style>
+        body { font-family: Arial; background: #101010; color: white; text-align: center; }
+        .stock { padding: 10px; border-bottom: 1px solid #444; }
+        .high { color: lightgreen; }
+        .low { color: red; }
+    </style>
+</head>
+<body>
+    <h2>📈 NSE Live Buying Pressure</h2>
+    <div id="list">Loading...</div>
+    <script>
+        async function fetchPressure(){
+            let res = await fetch("https://YOUR_BACKEND_URL/buying-pressure");
+            let data = await res.json();
+            let list = document.getElementById("list");
+            list.innerHTML = "";
+            data.forEach(stock => {
+                let div = document.createElement("div");
+                div.className = "stock " + (stock.buy_pressure >= 50 ? "high" : "low");
+                div.innerHTML = stock.symbol + " - " + stock.buy_pressure + "% Buy Pressure";
+                list.appendChild(div);
+                if(stock.buy_pressure >= 70){
+                    navigator.vibrate([200, 100, 200]); // Vibrate on strong buy
+                }
+            });
+        }
+        setInterval(fetchPressure, 10000);
+        fetchPressure();
+    </script>
+</body>
+</html>
